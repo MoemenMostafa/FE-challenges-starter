@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Layout Debug</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { padding: 20px; font-family: sans-serif; background: #f5f5f5; }
+
+  .container {
+    /* BUG 1: Cards are stacked, not in a row */
+    display: block;
+    gap: 16px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    /* BUG 2: No wrapping — cards go off-screen on small screens */
+    /* BUG 3: Cards don't have equal width */
+  }
+
+  .card img {
+    width: 100%;
+    /* BUG 5: Tall images stretch the card */
+  }
+
+  .card-body {
+    padding: 16px;
+    /* BUG 4: Footer should be at the bottom of the card */
+  }
+
+  .card-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #eee;
+    color: #666;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+  <h2>Product Cards</h2>
+  <div class="container">
+    <div class="card">
+      <img src="https://picsum.photos/seed/a/400/300" alt="Product" />
+      <div class="card-body">
+        <h3>Product One</h3>
+        <p>A short description of this amazing product.</p>
+      </div>
+      <div class="card-footer">$29.99</div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/b/400/500" alt="Product" />
+      <div class="card-body">
+        <h3>Product Two</h3>
+        <p>This product has a much longer description that takes up more space in the card body area.</p>
+      </div>
+      <div class="card-footer">$49.99</div>
+    </div>
+    <div class="card">
+      <img src="https://picsum.photos/seed/c/400/200" alt="Product" />
+      <div class="card-body">
+        <h3>Product Three</h3>
+        <p>Short text.</p>
+      </div>
+      <div class="card-footer">$19.99</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Event Delegation</title></head>
+<body>
+  <h2>Shopping List</h2>
+  <button id="addBtn">Add Item</button>
+  <ul id="list">
+    <li>Apples</li>
+    <li>Bananas</li>
+    <li>Milk</li>
+    <li>Bread</li>
+  </ul>
+  <p id="output">Click an item to select it</p>
+
+  <script>
+    // BUG: Each item has its own listener — inefficient and new items won't work
+    const items = document.querySelectorAll('#list li')
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        document.getElementById('output').textContent = `Selected: ${item.textContent}`
+      })
+    })
+
+    let count = 0
+    document.getElementById('addBtn').addEventListener('click', () => {
+      const li = document.createElement('li')
+      li.textContent = `New Item ${++count}`
+      document.getElementById('list').appendChild(li)
+      // BUG: New items have no click listener!
+    })
+  </script>
+</body>
+</html>

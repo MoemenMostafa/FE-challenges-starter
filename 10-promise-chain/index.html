@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Promise Chain</title></head>
+<body>
+  <h2>User Data Loader</h2>
+  <button id="loadBtn">Load User Data</button>
+  <div id="output">Click the button to load</div>
+
+  <script>
+    const API = 'https://jsonplaceholder.typicode.com'
+
+    // BUG: Callback hell — refactor to async/await with error handling
+    document.getElementById('loadBtn').addEventListener('click', () => {
+      document.getElementById('output').textContent = 'Loading...'
+
+      fetch(`${API}/users/1`)
+        .then(res => res.json())
+        .then(user => {
+          fetch(`${API}/posts?userId=${user.id}`)
+            .then(res => res.json())
+            .then(posts => {
+              fetch(`${API}/comments?postId=${posts[0].id}`)
+                .then(res => res.json())
+                .then(comments => {
+                  document.getElementById('output').innerHTML = `
+                    <h3>${user.name}</h3>
+                    <p>First post: ${posts[0].title}</p>
+                    <p>Comments: ${comments.length}</p>
+                  `
+                })
+            })
+        })
+    })
+  </script>
+</body>
+</html>
